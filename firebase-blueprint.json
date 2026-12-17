@@ -1,0 +1,469 @@
+{
+  "entities": {
+    "AIAccount": {
+      "title": "AIAccount",
+      "description": "Inventaris akun layanan AI pribadi milik kreator tanpa menyimpan kata sandi atau token sesi.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "provider": {
+          "type": "string",
+          "enum": ["Claude", "ChatGPT", "Gemini", "Midjourney", "Runway", "ElevenLabs", "Kling AI", "Sora", "Lainnya"],
+          "maxLength": 40
+        },
+        "accountLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "subscriptionType": {
+          "type": "string",
+          "enum": ["Free", "Plus", "Pro", "Team", "Enterprise", "API Tier"],
+          "maxLength": 32
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["ready", "limited", "waiting_reset"],
+          "maxLength": 24
+        },
+        "limitedAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 40
+        },
+        "estimatedResetAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 40
+        },
+        "usageHistory": {
+          "type": "array",
+          "description": "Riwayat pemakaian terbatas hingga 50 entri terakhir."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "provider", "accountLabel", "email", "subscriptionType", "notes", "status", "usageHistory", "createdAt", "updatedAt"]
+    },
+    "SkillRecord": {
+      "title": "SkillRecord",
+      "description": "Catatan Claude Skill dan templat instruksi produksi konten.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Storytelling", "Scriptwriting", "Motion Graphics", "Visual Design", "Storyboarding", "Image Generation", "Video Production"],
+          "maxLength": 40
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "source": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "fileName": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "rawContent": {
+          "type": "string",
+          "maxLength": 20000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "name", "category", "description", "source", "notes", "createdAt", "updatedAt"]
+    },
+    "VideoProject": {
+      "title": "VideoProject",
+      "description": "Proyek konten video lintas platform dan rasio aspek.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "topic": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "platform": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "aspectRatio": {
+          "type": "string",
+          "enum": ["9:16", "16:9", "1:1", "4:5"],
+          "maxLength": 10
+        },
+        "duration": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "style": {
+          "type": "string",
+          "enum": ["Storytelling", "Edukasi", "Dokumenter", "Kinetic Typography", "Motion Graphics", "Animasi Karakter 3D", "Infografik Ilustrasi"],
+          "maxLength": 40
+        },
+        "targetAudience": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "hook": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "script": {
+          "type": "string",
+          "maxLength": 20000
+        },
+        "visualDirection": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Idea", "Planning", "Script", "Storyboard", "Production", "Editing", "Published"],
+          "maxLength": 24
+        },
+        "scheduledDate": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "title", "topic", "platform", "aspectRatio", "duration", "style", "targetAudience", "hook", "script", "visualDirection", "status", "createdAt", "updatedAt"]
+    },
+    "StoryboardScene": {
+      "title": "StoryboardScene",
+      "description": "Adegan storyboard yang terhubung ke proyek video milik pengguna.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sceneNumber": {
+          "type": "number"
+        },
+        "duration": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "narration": {
+          "type": "string",
+          "maxLength": 3000
+        },
+        "onScreenText": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "visualDescription": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "imagePrompt": {
+          "type": "string",
+          "maxLength": 3000
+        },
+        "videoPrompt": {
+          "type": "string",
+          "maxLength": 3000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "projectId", "sceneNumber", "duration", "narration", "onScreenText", "visualDescription", "imagePrompt", "videoPrompt", "createdAt", "updatedAt"]
+    },
+    "ReminderItem": {
+      "title": "ReminderItem",
+      "description": "Pengingat jadwal reset akun dan tenggat produksi konten.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "dateTime": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "type": {
+          "type": "string",
+          "enum": ["reset", "production", "publish"],
+          "maxLength": 24
+        },
+        "relatedId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "completed": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "title", "dateTime", "type", "completed", "createdAt", "updatedAt"]
+    },
+    "AssetItem": {
+      "title": "AssetItem",
+      "description": "Aset referensi karakter, ilustrasi, gambar, dan catatan audio.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "type": {
+          "type": "string",
+          "enum": ["Karakter", "Ilustrasi", "Gambar", "Audio & SFX", "Lainnya"],
+          "maxLength": 32
+        },
+        "projectTag": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 300000
+        },
+        "promptUsed": {
+          "type": "string",
+          "maxLength": 3000
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "title", "type", "projectTag", "notes", "createdAt", "updatedAt"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Catatan aktivitas perubahan ruang kerja milik pengguna.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "timestamp": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "module": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "action": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "detail": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "timestamp", "module", "action", "detail", "createdAt"]
+    },
+    "WorkspaceSettings": {
+      "title": "WorkspaceSettings",
+      "description": "Preferensi tema dan profil ruang kerja kreator.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["light", "dark"],
+          "maxLength": 10
+        },
+        "locale": {
+          "type": "string",
+          "enum": ["id-ID"],
+          "maxLength": 10
+        },
+        "timezone": {
+          "type": "string",
+          "enum": ["Asia/Jakarta"],
+          "maxLength": 24
+        },
+        "creatorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "workspaceLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "googleCalendarPlanned": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "theme", "locale", "timezone", "creatorName", "workspaceLabel", "googleCalendarPlanned", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}/accounts/{accountId}": {
+      "schema": { "$ref": "#/entities/AIAccount" },
+      "description": "Koleksi privat akun AI milik pengguna terautentikasi."
+    },
+    "/users/{uid}/skills/{skillId}": {
+      "schema": { "$ref": "#/entities/SkillRecord" },
+      "description": "Koleksi privat catatan Claude Skill milik pengguna terautentikasi."
+    },
+    "/users/{uid}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/VideoProject" },
+      "description": "Koleksi privat proyek konten video milik pengguna terautentikasi."
+    },
+    "/users/{uid}/scenes/{sceneId}": {
+      "schema": { "$ref": "#/entities/StoryboardScene" },
+      "description": "Koleksi privat adegan storyboard yang terhubung ke proyek milik pengguna."
+    },
+    "/users/{uid}/reminders/{reminderId}": {
+      "schema": { "$ref": "#/entities/ReminderItem" },
+      "description": "Koleksi privat pengingat dan jadwal produksi milik pengguna."
+    },
+    "/users/{uid}/assets/{assetId}": {
+      "schema": { "$ref": "#/entities/AssetItem" },
+      "description": "Koleksi privat pustaka aset referensi milik pengguna."
+    },
+    "/users/{uid}/activities/{activityId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "Koleksi privat log aktivitas ruang kerja milik pengguna."
+    },
+    "/users/{uid}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/WorkspaceSettings" },
+      "description": "Preferensi ruang kerja privat milik pengguna."
+    }
+  }
+}

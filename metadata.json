@@ -1,0 +1,8 @@
+{
+  "name": "Remix AI Creator Hub",
+  "description": "Ruang kerja personal untuk mengelola akun AI, Claude Skills, ide konten video, storyboard, pustaka aset, dan jadwal produksi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
